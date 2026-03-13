@@ -161,6 +161,7 @@ class TokenDispatcherWithMC2(MoETokenDispatcher):
             "moe_expert_num": self.moe_expert_num,
             "global_bs": self.global_bs,
             "expert_token_nums_type": 0,
+            "comm_alg": "ccu",
         }
 
         stage1_kwargs = {
@@ -265,6 +266,7 @@ class TokenDispatcherWithMC2(MoETokenDispatcher):
             "shared_expert_rank_num": 0,
             "moe_expert_num": self.moe_expert_num,
             "global_bs": self.global_bs,
+            "comm_alg": "ccu",
         }
 
         if self.with_quant:

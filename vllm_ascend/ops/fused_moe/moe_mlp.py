@@ -96,6 +96,9 @@ def quant_apply_mlp(
     dynamic_eplb: bool = False,
     **kwargs,
 ) -> torch.Tensor:
+    if hidden_states.shape[0] == 0:
+        return hidden_states
+
     # TODO(linfeng): Current massive parameter passing is quite severe; parameter differences introduced by different
     # quantization modes will be consolidated into a dataclass in a follow-up.
     use_mxfp_quant = kwargs.get("use_mxfp_quant", False)
@@ -136,6 +139,8 @@ def quant_apply_mlp(
         dispose_tensor(unquantized_hidden_states)
         quantized_hidden_states = None
     else:
+        if use_mxfp_quant and dynamic_scale.ndim == 2:
+            dynamic_scale = dynamic_scale.reshape(dynamic_scale.shape[0], dynamic_scale.shape[1] // 2, 2)
         unquantized_hidden_states = None
         pertoken_scale = dynamic_scale
         quantized_hidden_states = hidden_states
